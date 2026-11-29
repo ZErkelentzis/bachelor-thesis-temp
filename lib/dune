@@ -1,0 +1,3 @@
+(library
+ (name uniform_interpolant)
+ (libraries zarith))

@@ -1,0 +1,4 @@
+(executable
+ (public_name uniform_interpolant)
+ (name main)
+ (libraries uniform_interpolant))
