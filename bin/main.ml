@@ -1,8 +1,13 @@
 open Uniform_interpolant.Syntax
 open Uniform_interpolant.Functions
+open Uniform_interpolant.Parser
 
 
+(* ∧ ∨ ⊕ ⊖ □ ◇ *)
 
 let () =
-  let f = Box (And (Prop "p", Neg (Prop "q"))) in
-  print_endline ("Formula: " ^ string_of_formula f)
+  let f =  "((p + 1/5) /\\ (~p + 1/10)) /\\ ([] (p + 1/4) - 1/10) /\\ (<> (~p /\\ q) - 1/5) /\\ <> ((~p + 1/10) /\\ <> (p /\\ r))" in
+  let phi = formula_of_string f in
+  let interpolant = exists_p "p" phi in
+  (* expected: (((13/20 ∧ ◇(◇r)) ∧ (◇(5/8 ∧ ◇r) ∨ 9/20)) ∧ (◇q ⊖ 1/5)) ∧ ((◇(27/40 ∧ q) ⊖ 1/5) ∨ 7/20) *)
+  print_endline ("Formula: " ^ string_of_formula interpolant);
